@@ -6,6 +6,7 @@
 #include "ble/ble_service.h"
 #include "input/mpu6050_motion.h"
 #include "input/haptic_motor.h"
+#include "audio/speaker_max98357.h"
 #include "net/server_monitor.h"
 #include "display/love_me_not_anim.h"
 
@@ -407,6 +408,7 @@ void app_state_on_mic_clap(uint32_t now_ms) {
     s_override_until_ms = now_ms + 2000;
     s_pet_react_until_ms = now_ms + 2000;
     unlock_state();
+    speaker_play(SPEAKER_CUE_SPARKLE);
     ble_service_notify_status_now();
 }
 
@@ -450,7 +452,8 @@ void app_state_on_ping_find() {
     lock_state();
     s_ping_until_ms = millis() + PING_FIND_DURATION_MS;
     unlock_state();
-
+    haptic_trigger(HAPTIC_ALERT);
+    speaker_play(SPEAKER_CUE_FIND_PING);
 }
 
 void app_state_on_unpair_owner() {
@@ -475,6 +478,8 @@ void app_state_on_incoming_heartbeat() {
         s_page = PAGE_FACE;
     }
     unlock_state();
+    haptic_trigger(HAPTIC_HEARTBEAT);
+    speaker_play(SPEAKER_CUE_HEARTBEAT);
 }
 
 void app_state_on_toggle_nightlight(bool enable) {
@@ -548,6 +553,7 @@ void app_state_handle_touch(TouchEvent evt, uint32_t now_ms) {
                 s_ping_until_ms = 0;
             } else if (s_page == PAGE_FACE) {
                 haptic_trigger(HAPTIC_TAP);
+                speaker_play(SPEAKER_CUE_TAP);
                 // Cycle through active Personality Pack (#1) unless purely waking from sleep
                 if (!was_asleep) {
                     s_mood = next_expr_in_pack(s_mood, s_pack_id);
@@ -602,6 +608,7 @@ void app_state_handle_touch(TouchEvent evt, uint32_t now_ms) {
             if (s_feature_flags & FEAT_FLAG_HEARTBEAT_SYNC) {
                 // Heartbeat Touch-Back! (Option 1)
                 haptic_trigger(HAPTIC_HEARTBEAT);
+                speaker_play(SPEAKER_CUE_HEARTBEAT);
                 s_heartbeat_return_until_ms = now_ms + 4000;
                 ble_service_notify_heartbeat_return();
             }
@@ -966,6 +973,11 @@ void app_state_trigger_sos(uint8_t trigger_type) {
     s_sos_deadline_ms = millis() + 45000;
     unlock_state();
 
+    // Only play loud siren on acoustic voice SOS (type 1); keep type 2 stealth squeeze 100% silent!
+    if (trigger_type == 1) {
+        haptic_trigger(HAPTIC_ALERT);
+        speaker_play(SPEAKER_CUE_SOS_SIREN);
+    }
     ble_service_trigger_emergency_sos(trigger_type);
 }
 

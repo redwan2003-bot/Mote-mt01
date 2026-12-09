@@ -11,6 +11,7 @@
 #include "ota/ota_manager.h"
 #include "ble/ble_service.h"
 #include "audio/mic_inmp441.h"
+#include "audio/speaker_max98357.h"
 #include "diag/hardware_diag.h"
 #include "app_state.h"
 
@@ -45,11 +46,12 @@ void setup() {
     lilbean::touch_init();
     log_i("[MAIN] Display & Touch ready, free heap: %u", ESP.getFreeHeap());
 
-    // 3. Initialize OTA metadata, battery monitor, mic, and BLE immediately
+    // 3. Initialize OTA metadata, battery monitor, full-duplex I2S mic+speaker, and BLE immediately
     lilbean::ota_init(lilbean::ble_service_notify_ota_ack, refresh_ui_now);
     lilbean::battery_init();
     lilbean::mic_init();
-    log_i("[MAIN] OTA, Battery & Mic ready, free heap: %u", ESP.getFreeHeap());
+    lilbean::speaker_play(lilbean::SPEAKER_CUE_BOOT);
+    log_i("[MAIN] OTA, Battery, Mic & Speaker ready, free heap: %u", ESP.getFreeHeap());
 
     bool ble_ok = lilbean::ble_service_init();
     log_i("[MAIN] BLE init finished (ok=%d), free heap: %u", ble_ok, ESP.getFreeHeap());
@@ -75,6 +77,7 @@ void setup() {
         }
 
         lilbean::display_render_boot_frame(elapsed);
+        lilbean::speaker_poll(now);
         lilbean::ble_service_poll(now);
         delay(35);
     }
@@ -152,6 +155,7 @@ void loop() {
     lilbean::ota_poll(now);
     lilbean::ble_service_poll(now);
     lilbean::haptic_poll(now);
+    lilbean::speaker_poll(now);
     lilbean::server_monitor_poll(now);
     lilbean::hardware_diag_poll();
     lilbean::app_state_poll(now);

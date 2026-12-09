@@ -1,6 +1,7 @@
 #include "display/display_ui.h"
 #include "display/gotcha_faces.h"
 #include "display/oled_video_player.h"
+#include "display/st7789_tft.h"
 #include "battery/battery_monitor.h"
 #include "net/server_monitor.h"
 #include "board_config.h"
@@ -14,12 +15,25 @@
 
 namespace lilbean {
 
-// SH1106 128x64 I2C OLED (full frame buffer)
-static U8G2_SH1106_128X64_NONAME_F_HW_I2C s_u8g2(
-    U8G2_R0, U8X8_PIN_NONE, PIN_OLED_SCL, PIN_OLED_SDA
-);
+// Headless 128x64 U8g2 virtual full-frame canvas (composited 2x onto the 1.69" ST7789V 280x240 RGB565 IPS TFT!)
+class VirtualU8g2Canvas128x64 : public U8G2 {
+public:
+    VirtualU8g2Canvas128x64() : U8G2() {
+        u8g2_Setup_ssd1306_128x64_noname_f(&u8g2, U8G2_R0, u8x8_byte_empty, u8x8_dummy_cb);
+    }
+};
 
+static VirtualU8g2Canvas128x64 s_u8g2;
 static bool s_display_ready = false;
+static bool s_high_bright_pref = true;
+
+// RGB565 Palette Constants for Tactile x DeerFlow IPS Theme
+static constexpr uint16_t RGB565_PHOSPHOR_CREAM = 0xF79E; // Warm Phosphor White #F6F1EC
+static constexpr uint16_t RGB565_OLED_ESPRESSO  = 0x1082; // Deep Espresso Black #121010
+static constexpr uint16_t RGB565_CORAL_ROSE     = 0xFAD0; // Warm Coral Rose #FF5A6E
+static constexpr uint16_t RGB565_SOS_RED        = 0xF8A4; // Signal Emergency Red
+static constexpr uint16_t RGB565_MINT_CYAN      = 0x67EC; // Server / Telemetry Mint
+static constexpr uint16_t RGB565_AMBER_GOLD     = 0xFD64; // Low Battery / Spinner Amber
 
 // ============================================================================
 // Clean-room Original XBM Artwork (LSB-first per U8g2 drawXBMP specification)
@@ -517,27 +531,22 @@ static void render_ota_screen(const UiRenderState& st) {
 }
 
 bool display_init(bool high_brightness) {
-    Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL);
+    s_high_bright_pref = high_brightness;
+    // Keep I2C initialized on GPIO8/GPIO9 for the MPU6050 6-axis IMU!
+    Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
     Wire.setClock(400000);
-    delay(50); // Power-on reset settling time for SH1106 internal charge pump
 
-    // Quick I2C probe at 0x3C for self-check visibility
-    Wire.beginTransmission(OLED_I2C_ADDR);
-    uint8_t err = Wire.endTransmission();
-    s_display_ready = (err == 0);
-
-    if (s_display_ready) {
-        s_u8g2.setBusClock(400000);
-        s_u8g2.begin();
-        s_u8g2.setContrast(high_brightness ? 255 : 1);
-    }
-
+    // Initialize virtual 128x64 U8g2 canvas + physical 1.69" ST7789V 240x280 SPI TFT
+    s_u8g2.initDisplay();
+    s_u8g2.clearBuffer();
+    s_display_ready = st7789_tft_init(high_brightness);
     return s_display_ready;
 }
 
 void display_set_brightness(bool high_brightness) {
+    s_high_bright_pref = high_brightness;
     if (!s_display_ready) return;
-    s_u8g2.setContrast(high_brightness ? 255 : 1);
+    st7789_tft_set_backlight(high_brightness ? 245 : 85);
 }
 
 bool display_is_i2c_ok() {
@@ -566,7 +575,7 @@ void display_render_boot_frame(uint32_t elapsed_ms) {
     int start_x = (128 - full_w) / 2;
     s_u8g2.drawStr(start_x, 26, partial);
 
-    // Animated "Sumu" reveal underneath once "Pretty girl" finishes (~1050ms+)
+    // Animated "Tatai" reveal underneath once "Pretty girl" finishes (~1050ms+)
     if (elapsed_ms >= 1050) {
         uint32_t sub_t = elapsed_ms - 1050;
         int target_y = 48;
@@ -574,7 +583,6 @@ void display_render_boot_frame(uint32_t elapsed_ms) {
         if (sub_t < 350) {
             y_off = static_cast<int>((350 - sub_t) / 22);
         } else if (sub_t < 550) {
-            // Subtle bounce
             y_off = (sub_t < 450) ? -2 : 0;
         }
 
@@ -586,30 +594,98 @@ void display_render_boot_frame(uint32_t elapsed_ms) {
         }
     }
 
-    s_u8g2.sendBuffer();
+    st7789_tft_present_u8g2_frame(
+        s_u8g2.getBufferPtr(),
+        RGB565_PHOSPHOR_CREAM,
+        RGB565_OLED_ESPRESSO,
+        RGB565_CORAL_ROSE,
+        "LIL BEAN LB-01",
+        "BOOT",
+        "PRETTY GIRL TATAI",
+        false
+    );
+}
+
+static void flush_to_st7789(const UiRenderState& st) {
+    // Dynamic PWM backlight power saving:
+    //  - Nightlight Torch: 100% (255)
+    //  - Ambient 80 MHz Sleep: dimmed eco glow (22 / 255 -> saves ~88% IPS backlight current!)
+    //  - Normal Active: user preference (245 high / 85 low)
+    if (st.nightlight_active) {
+        st7789_tft_set_backlight(255);
+    } else if (st.is_ambient_sleep) {
+        st7789_tft_set_backlight(22);
+    } else {
+        st7789_tft_set_backlight(s_high_bright_pref ? 245 : 85);
+    }
+
+    uint16_t fg = RGB565_PHOSPHOR_CREAM;
+    uint16_t accent = RGB565_CORAL_ROSE;
+    const char* bot_hud = "01 // POOKIE COMPANION";
+
+    if (st.sos_active || st.device_mode == MODE_FINDER_LOST) {
+        fg = RGB565_SOS_RED;
+        accent = RGB565_SOS_RED;
+        bot_hud = "! EMERGENCY LOST / SOS !";
+    } else if (st.heartbeat_active || st.heartbeat_return_active) {
+        fg = RGB565_CORAL_ROSE;
+        bot_hud = "HEARTBEAT SYNC * TATAI";
+    } else if (st.device_mode == MODE_LOW_BAT_ALERT) {
+        fg = RGB565_AMBER_GOLD;
+        accent = RGB565_AMBER_GOLD;
+        bot_hud = "BEAN NEEDS JUICE";
+    } else if (st.page == PAGE_SERVER) {
+        fg = RGB565_MINT_CYAN;
+        accent = RGB565_MINT_CYAN;
+        bot_hud = "11 // SERVER TRACKER IOT";
+    } else if (st.page == PAGE_LOVE_ANIM) {
+        bot_hud = "12 // OLED VIDEO STREAM";
+    } else if (st.page == PAGE_NOTE) {
+        fg = RGB565_CORAL_ROSE;
+        bot_hud = "04 // SECRET LOVE NOTES";
+    } else if (st.page == PAGE_DECISION) {
+        fg = RGB565_AMBER_GOLD;
+        bot_hud = "05 // DATE SPINNER";
+    } else if (st.page == PAGE_CLOCK) {
+        bot_hud = "LIL BEAN CLOCK";
+    } else if (st.page == PAGE_STATUS) {
+        bot_hud = "SYSTEM TELEMETRY";
+    } else if (st.is_ambient_sleep) {
+        bot_hud = "SLEEP 80MHZ ECO";
+    }
+
+    const char* left_hud = st.owner_authenticated ? "BLE LINKED * TATAI" :
+                           (st.pairing_window_open ? "PAIRING OPEN" : "STANDALONE * TATAI");
+    char right_hud[20];
+    if (st.battery_state != BAT_STATE_UNKNOWN && st.battery_mv > 0) {
+        snprintf(right_hud, sizeof(right_hud), "%uMV", static_cast<unsigned>(st.battery_mv));
+    } else {
+        snprintf(right_hud, sizeof(right_hud), "500MAH");
+    }
+
+    st7789_tft_present_u8g2_frame(
+        s_u8g2.getBufferPtr(),
+        fg,
+        RGB565_OLED_ESPRESSO,
+        accent,
+        left_hud,
+        right_hud,
+        bot_hud,
+        st.nightlight_active
+    );
 }
 
 void display_render(uint32_t now_ms, const UiRenderState& st) {
     if (!s_display_ready) {
-        static uint32_t s_last_probe_ms = 0;
-        if (now_ms - s_last_probe_ms >= 500) {
-            s_last_probe_ms = now_ms;
-            Wire.beginTransmission(OLED_I2C_ADDR);
-            if (Wire.endTransmission() == 0) {
-                s_u8g2.setBusClock(400000);
-                s_u8g2.begin();
-                s_display_ready = true;
-            }
-        }
-        if (!s_display_ready) return;
+        return;
     }
 
     s_u8g2.clearBuffer();
 
-    // 0. Nightlight floodlight mode (ultimate visual priority)
+    // 0. Nightlight floodlight mode (ultimate visual priority -> full 280x240 pure white torch!)
     if (st.nightlight_active) {
         render_nightlight_screen(st);
-        s_u8g2.sendBuffer();
+        flush_to_st7789(st);
         return;
     }
 
@@ -621,14 +697,14 @@ void display_render(uint32_t now_ms, const UiRenderState& st) {
         s_u8g2.setFont(u8g2_font_6x10_tf);
         draw_centered_str(36, "Alerting Contact...");
         draw_centered_str(52, "GPS & Call Sent");
-        s_u8g2.sendBuffer();
+        flush_to_st7789(st);
         return;
     }
 
     // 1. Heartbeat animation (incoming from phone or return from tap)
     if (st.heartbeat_active || st.heartbeat_return_active) {
         render_heartbeat_animation(now_ms, st);
-        s_u8g2.sendBuffer();
+        flush_to_st7789(st);
         return;
     }
 
@@ -738,7 +814,7 @@ void display_render(uint32_t now_ms, const UiRenderState& st) {
         s_u8g2.drawDisc(124, 4, 2);
     }
 
-    s_u8g2.sendBuffer();
+    flush_to_st7789(st);
 }
 
 uint16_t display_measure_finder_line2_width(const char* text) {

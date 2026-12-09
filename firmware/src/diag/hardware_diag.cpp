@@ -2,6 +2,8 @@
 #include "board_config.h"
 #include "battery/battery_monitor.h"
 #include "audio/mic_inmp441.h"
+#include "audio/speaker_max98357.h"
+#include "input/mpu6050_motion.h"
 #include "storage/nvs_store.h"
 #include "display/display_ui.h"
 #include "input/touch_input.h"
@@ -74,57 +76,31 @@ static void test_system() {
 }
 
 static void test_i2c_and_oled() {
-    Serial.println("--- [TEST 2: I2C BUS & OLED DISPLAY] ---");
+    Serial.println("--- [TEST 2: 1.69\" ST7789V SPI TFT & I2C MPU6050 BUS] ---");
     int devices_found = 0;
-    bool oled_found = false;
+    bool imu_found = false;
 
-    // Probe configured pins at 100 kHz standard clock first
     Wire.end();
-    Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL, 100000);
+    Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL, 400000);
     delay(20);
 
     for (uint8_t addr = 0x08; addr < 0x78; addr++) {
         Wire.beginTransmission(addr);
-        uint8_t err = Wire.endTransmission();
-        if (err == 0) {
+        if (Wire.endTransmission() == 0) {
             Serial.printf("I2C_DEVICE_ACK: 0x%02X\n", addr);
             devices_found++;
-            if (addr == OLED_I2C_ADDR) {
-                oled_found = true;
+            if (addr == 0x68 || addr == 0x69) {
+                imu_found = true;
             }
         }
-    }
-
-    // If not found, scan alternative pin pairs to diagnose hardware wiring
-    if (!oled_found) {
-        struct PinPair { int sda; int scl; };
-        PinPair pairs[] = { {9, 8}, {5, 6}, {6, 7}, {4, 5}, {6, 5} };
-        for (const auto& p : pairs) {
-            Wire.end();
-            Wire.begin(p.sda, p.scl, 100000);
-            delay(10);
-            for (uint8_t addr = 0x08; addr < 0x78; addr++) {
-                Wire.beginTransmission(addr);
-                if (Wire.endTransmission() == 0) {
-                    Serial.printf("I2C_FOUND_ON_ALT_PINS: SDA=%d SCL=%d Addr=0x%02X\n", p.sda, p.scl, addr);
-                    devices_found++;
-                    if (addr == OLED_I2C_ADDR) {
-                        oled_found = true;
-                    }
-                }
-            }
-            if (oled_found) break;
-        }
-        // Restore default pins
-        Wire.end();
-        Wire.begin(PIN_OLED_SDA, PIN_OLED_SCL, 400000);
     }
 
     Serial.printf("I2C_TOTAL_DEVICES: %d\n", devices_found);
-    Serial.printf("I2C_OLED_ACK_0x3C: %s\n", oled_found ? "PASS" : "FAIL");
+    Serial.printf("I2C_MPU6050_PRESENT: %s\n", imu_found ? "DETECTED" : "OPTIONAL/UNWIRED");
 
-    bool display_ok = display_is_i2c_ok() || oled_found;
-    Serial.printf("OLED_DRIVER_READY: %s\n", display_ok ? "PASS" : "FAIL");
+    bool display_ok = display_is_i2c_ok();
+    Serial.printf("ST7789V_SPI_TFT_READY: %s (SCLK=%d, MOSI=%d, DC=%d, BLK=%d)\n",
+                  display_ok ? "PASS" : "FAIL", PIN_TFT_SCLK, PIN_TFT_MOSI, PIN_TFT_DC, PIN_TFT_BLK);
 
     if (display_ok) {
         display_set_brightness(true);
@@ -134,8 +110,7 @@ static void test_i2c_and_oled() {
         display_set_brightness(true);
     }
 
-    bool i2c_pass = oled_found;
-    Serial.printf("TEST_I2C_OLED_RESULT: %s\n", i2c_pass ? "PASS" : "FAIL");
+    Serial.printf("TEST_DISPLAY_RESULT: %s\n", display_ok ? "PASS" : "FAIL");
 }
 
 static void test_touch() {
@@ -189,10 +164,16 @@ static void test_battery() {
 }
 
 static void test_microphone() {
-    Serial.println("--- [TEST 5: INMP441 I2S DIGITAL MICROPHONE] ---");
+    Serial.println("--- [TEST 5: FULL-DUPLEX I2S (INMP441 MIC + MAX98357A SPEAKER)] ---");
     bool mic_ready = mic_is_ready();
+    bool spk_ready = speaker_is_ready();
     Serial.printf("MIC_I2S_READY: %s (SCK=%d, WS=%d, SD=%d)\n",
                   mic_ready ? "PASS" : "FAIL", PIN_I2S_SCK, PIN_I2S_WS, PIN_I2S_SD);
+    Serial.printf("SPK_MAX98357A_READY: %s (BCLK=%d, LRC=%d, DIN=%d)\n",
+                  spk_ready ? "PASS" : "FAIL", PIN_I2S_SCK, PIN_I2S_WS, PIN_I2S_DOUT);
+    if (spk_ready) {
+        speaker_play(SPEAKER_CUE_TAP);
+    }
 
     // Sample 5 consecutive frames
     uint32_t rms_sum = 0;
