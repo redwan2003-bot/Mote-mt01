@@ -1014,7 +1014,7 @@ struct HomeView: View {
             // 12 Universal 128x64 1-Bit Video & Photo Player (0x19 BLE Stream)
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("12 // UNIVERSAL 128×64 VIDEO PLAYER")
+                    Text("12 // UNIVERSAL IPS/OLED VIDEO PLAYER")
                         .font(.system(size: 11, weight: .bold, design: .monospaced))
                         .foregroundColor(LilBeanColors.warmCoralRose)
                     Spacer()
@@ -1030,24 +1030,26 @@ struct HomeView: View {
                     .buttonStyle(.plain)
                 }
 
-                HStack(spacing: 6) {
-                    ForEach([("BATMAN", "🦇 BATMAN"), ("HEARTWAVE", "♥ HEARTWAVE"), ("STARFIELD", "✦ STARFIELD")], id: \.0) { pid, lbl in
-                        let active = videoPlaying && videoClipTitle == pid
-                        Button(action: {
-                            videoClipTitle = pid
-                            videoFrames = ProtocolCodec.generatePresetVideoClip(pid, frameCount: 24)
-                            videoFrameIdx = 0
-                            videoPlaying = true
-                        }) {
-                            Text(lbl)
-                                .font(.system(size: 10, weight: .bold, design: .monospaced))
-                                .foregroundColor(active ? .white : LilBeanColors.oledPhosphorWhite)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(active ? LilBeanColors.warmCoralRose : Color(hex: "23252E"))
-                                .clipShape(Capsule())
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach([("LOVE_ME_NOT", "🎵 LOVE ME NOT"), ("BATMAN", "🦇 BATMAN"), ("HEARTWAVE", "♥ HEARTWAVE"), ("STARFIELD", "✦ STARFIELD")], id: \.0) { pid, lbl in
+                            let active = videoPlaying && videoClipTitle == pid
+                            Button(action: {
+                                videoClipTitle = pid
+                                videoFrames = ProtocolCodec.generatePresetVideoClip(pid, frameCount: 24)
+                                videoFrameIdx = 0
+                                videoPlaying = true
+                            }) {
+                                Text(lbl)
+                                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                    .foregroundColor(active ? .white : LilBeanColors.oledPhosphorWhite)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(active ? LilBeanColors.warmCoralRose : Color(hex: "23252E"))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
 
@@ -1110,7 +1112,7 @@ struct HomeView: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("07 // LIVE 128×64 OLED STUDIO")
+                    Text("07 // LIVE 1.69\" ST7789V + MAX98357A STUDIO")
                         .font(.system(size: 11, weight: .bold, design: .monospaced))
                         .foregroundColor(LilBeanColors.warmCoralRose)
                     Text(wifiStudioMode ? "On-Demand Wi-Fi WS:81 • Home / Hotspot" : "BLE Low-Power Lyric & Visualizer Sync")

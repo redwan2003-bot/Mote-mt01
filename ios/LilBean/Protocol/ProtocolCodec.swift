@@ -246,6 +246,39 @@ enum ProtocolCodec {
                         }
                     }
                 }
+            } else if presetId == "LOVE_ME_NOT" {
+                for x in 3..<125 { setPx(x, 3); setPx(x, 60) }
+                for y in 3..<61  { setPx(3, y); setPx(124, y) }
+                let petalsLeft = 6 - min(5, max(0, (f * 6) / frameCount))
+                let cx = 34.0, cy = 32.0
+                for y in 12...52 {
+                    for x in 14...54 {
+                        let dx = Double(x) - cx
+                        let dy = Double(y) - cy
+                        let r = hypot(dx, dy)
+                        if r <= 5.5 {
+                            setPx(x, y)
+                        } else if r >= 6.5 && r <= 17.5 {
+                            let ang = Int(((atan2(dy, dx) + .pi) / (2.0 * .pi)) * 6.0) % 6
+                            if ang < petalsLeft {
+                                let pc = (Double(ang) + 0.5) * (2.0 * .pi / 6.0) - .pi
+                                if hypot(Double(x) - (cx + cos(pc) * 11.5), Double(y) - (cy + sin(pc) * 11.5)) <= 5.2 {
+                                    setPx(x, y)
+                                }
+                            }
+                        }
+                    }
+                }
+                for (hcx, hcy) in [(84.0, 26.0 + sin(t) * 3.0), (106.0, 37.0 - sin(t) * 3.0)] {
+                    for y in 10...54 {
+                        for x in 66...120 {
+                            let nx = (Double(x) - hcx) / 9.5
+                            let ny = -(Double(y) - hcy) / 9.0
+                            let eq = nx * nx + ny * ny - 1.0
+                            if eq * eq * eq - nx * nx * ny * ny * ny <= 0.0 { setPx(x, y) }
+                        }
+                    }
+                }
             } else if presetId == "STARFIELD" {
                 for s in 0..<42 {
                     let ang = Double(s) * 2.39996
@@ -254,7 +287,7 @@ enum ProtocolCodec {
                     let r = 2.0 + prog * prog * 68.0
                     setPx(Int(64.0 + cos(ang) * r), Int(32.0 + sin(ang) * r * 0.55))
                 }
-            } else {
+            } else { // "HEARTWAVE"
                 let sc = 0.85 + sin(t) * 0.18
                 for y in 0..<64 {
                     for x in 0..<128 {
