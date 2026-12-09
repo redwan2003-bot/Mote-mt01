@@ -1,11 +1,6 @@
-name: Deploy iOS & Web PWA to GitHub Pages
+name: Deploy iOS & Web PWA to GitHub Pages (Manual if Pages Enabled)
 
 on:
-  push:
-    branches: [ main, master ]
-    paths:
-      - 'web/**'
-      - '.github/workflows/deploy_pwa.yml'
   workflow_dispatch:
 
 permissions:
