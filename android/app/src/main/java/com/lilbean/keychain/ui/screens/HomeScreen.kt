@@ -120,6 +120,7 @@ fun HomeScreen(
     val isConnected = uiState.connectionState == ConnectionState.CONNECTED
 
     var activeTab by rememberSaveable { mutableStateOf(ChassisTab.HOME) }
+    var studioProMode by rememberSaveable { mutableStateOf(false) }
     var rotaryMode by rememberSaveable { mutableStateOf("SPINNER") } // SPINNER, NOTES, MOOD
     val selectedMood = BeanMood.LOVE
     var selectedGotchaExpr by remember(uiState.effectiveGotchaExpression) {
@@ -666,6 +667,48 @@ fun HomeScreen(
                     }
 
                     ChassisTab.STUDIO -> {
+                        DeerflowBentoTile {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column {
+                                    Text(
+                                        text = "STUDIO MODE",
+                                        fontFamily = FontFamily.Monospace,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = LilBeanColors.WarmCoralRose,
+                                    )
+                                    Text(
+                                        text = if (studioProMode) "Pro Engineering View" else "Simple Gift View (Tatai)",
+                                        fontSize = 11.sp,
+                                        color = LilBeanColors.OledPhosphorMuted,
+                                    )
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    listOf(false to "SIMPLE ♥", true to "PRO ⚙").forEach { (isPro, lbl) ->
+                                        val sel = (studioProMode == isPro)
+                                        Surface(
+                                            shape = RoundedCornerShape(50),
+                                            color = if (sel) LilBeanColors.WarmCoralRose else Color(0xFF23252E),
+                                            modifier = Modifier.clickable { studioProMode = isPro },
+                                        ) {
+                                            Text(
+                                                text = lbl,
+                                                fontFamily = FontFamily.Monospace,
+                                                fontSize = 10.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (sel) Color.White else LilBeanColors.OledPhosphorMuted,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         // 08 PERSONALITY PACKS (#1) + OLED SHADER ENGINE (#4)
                         DeerflowBentoTile {
                             Text(
