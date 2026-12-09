@@ -1,0 +1,15 @@
+# Build artifacts & local keys (never commit private signing keys!)
+.pio/
+firmware/.pio/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.pem
+*.jks
+*.keystore
+!**/ota_public_key.h
+dist/
+*.apk
+*.ipa
+*.zip

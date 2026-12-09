@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lil Bean</string>
+    <string name="notif_channel_monitoring">Lil Bean Link Monitor</string>
+    <string name="notif_channel_monitoring_desc">Persistent status while monitoring your Lil Bean keychain connection.</string>
+    <string name="notif_channel_alerts">Separation &amp; Safety Alerts</string>
+    <string name="notif_channel_alerts_desc">Alerts when Lil Bean stays disconnected past the 20-second grace period or for test alerts.</string>
+</resources>

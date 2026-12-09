@@ -1,0 +1,348 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10001 /* LilBeanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001 /* LilBeanApp.swift */; };
+		A10002 /* ProtocolConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002 /* ProtocolConstants.swift */; };
+		A10003 /* ProtocolCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10003 /* ProtocolCodec.swift */; };
+		A10004 /* DeviceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10004 /* DeviceState.swift */; };
+		A10005 /* Mood.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10005 /* Mood.swift */; };
+		A10006 /* LilBeanColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10006 /* LilBeanColors.swift */; };
+		A10007 /* LilBeanBluetoothManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10007 /* LilBeanBluetoothManager.swift */; };
+		A10008 /* BeaconRangingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10008 /* BeaconRangingManager.swift */; };
+		A10009 /* LilBeanMascotFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10009 /* LilBeanMascotFaceView.swift */; };
+		A10010 /* BatteryStatusGauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10010 /* BatteryStatusGauge.swift */; };
+		A10011 /* PulseRadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10011 /* PulseRadarView.swift */; };
+		A10012 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10012 /* HomeView.swift */; };
+		A10013 /* MoodPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10013 /* MoodPickerView.swift */; };
+		A10014 /* ProximityRadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10014 /* ProximityRadarView.swift */; };
+		A10015 /* DeviceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10015 /* DeviceSettingsView.swift */; };
+		A10016 /* LilBeanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10016 /* LilBeanWidget.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C10001 /* LilBean.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LilBean.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10001 /* LilBeanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanApp.swift; sourceTree = "<group>"; };
+		B10002 /* ProtocolConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolConstants.swift; sourceTree = "<group>"; };
+		B10003 /* ProtocolCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolCodec.swift; sourceTree = "<group>"; };
+		B10004 /* DeviceState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceState.swift; sourceTree = "<group>"; };
+		B10005 /* Mood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mood.swift; sourceTree = "<group>"; };
+		B10006 /* LilBeanColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanColors.swift; sourceTree = "<group>"; };
+		B10007 /* LilBeanBluetoothManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanBluetoothManager.swift; sourceTree = "<group>"; };
+		B10008 /* BeaconRangingManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeaconRangingManager.swift; sourceTree = "<group>"; };
+		B10009 /* LilBeanMascotFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanMascotFaceView.swift; sourceTree = "<group>"; };
+		B10010 /* BatteryStatusGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStatusGauge.swift; sourceTree = "<group>"; };
+		B10011 /* PulseRadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseRadarView.swift; sourceTree = "<group>"; };
+		B10012 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B10013 /* MoodPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodPickerView.swift; sourceTree = "<group>"; };
+		B10014 /* ProximityRadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProximityRadarView.swift; sourceTree = "<group>"; };
+		B10015 /* DeviceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSettingsView.swift; sourceTree = "<group>"; };
+		B10016 /* LilBeanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanWidget.swift; sourceTree = "<group>"; };
+		B10017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D10001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E10001 = {
+			isa = PBXGroup;
+			children = (
+				E10002 /* LilBean */,
+				E10003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E10002 /* LilBean */ = {
+			isa = PBXGroup;
+			children = (
+				B10001 /* LilBeanApp.swift */,
+				B10017 /* Info.plist */,
+				E10004 /* Protocol */,
+				E10005 /* Models */,
+				E10006 /* Theme */,
+				E10007 /* Bluetooth */,
+				E10008 /* Views */,
+				E10009 /* Widget */,
+			);
+			path = LilBean;
+			sourceTree = "<group>";
+		};
+		E10003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C10001 /* LilBean.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E10004 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				B10002 /* ProtocolConstants.swift */,
+				B10003 /* ProtocolCodec.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		E10005 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10004 /* DeviceState.swift */,
+				B10005 /* Mood.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E10006 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				B10006 /* LilBeanColors.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		E10007 /* Bluetooth */ = {
+			isa = PBXGroup;
+			children = (
+				B10007 /* LilBeanBluetoothManager.swift */,
+				B10008 /* BeaconRangingManager.swift */,
+			);
+			path = Bluetooth;
+			sourceTree = "<group>";
+		};
+		E10008 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B10012 /* HomeView.swift */,
+				B10013 /* MoodPickerView.swift */,
+				B10014 /* ProximityRadarView.swift */,
+				B10015 /* DeviceSettingsView.swift */,
+				E10010 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E10009 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				B10016 /* LilBeanWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		E10010 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B10009 /* LilBeanMascotFaceView.swift */,
+				B10010 /* BatteryStatusGauge.swift */,
+				B10011 /* PulseRadarView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F10001 /* LilBean */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = G10001 /* Build configuration list for PBXNativeTarget "LilBean" */;
+			buildPhases = (
+				H10001 /* Sources */,
+				D10001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LilBean;
+			productName = LilBean;
+			productReference = C10001 /* LilBean.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		I10001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F10001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = G10002 /* Build configuration list for PBXProject "LilBean" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E10001;
+			productRefGroup = E10003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F10001 /* LilBean */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		H10001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10001 /* LilBeanApp.swift in Sources */,
+				A10002 /* ProtocolConstants.swift in Sources */,
+				A10003 /* ProtocolCodec.swift in Sources */,
+				A10004 /* DeviceState.swift in Sources */,
+				A10005 /* Mood.swift in Sources */,
+				A10006 /* LilBeanColors.swift in Sources */,
+				A10007 /* LilBeanBluetoothManager.swift in Sources */,
+				A10008 /* BeaconRangingManager.swift in Sources */,
+				A10009 /* LilBeanMascotFaceView.swift in Sources */,
+				A10010 /* BatteryStatusGauge.swift in Sources */,
+				A10011 /* PulseRadarView.swift in Sources */,
+				A10012 /* HomeView.swift in Sources */,
+				A10013 /* MoodPickerView.swift in Sources */,
+				A10014 /* ProximityRadarView.swift in Sources */,
+				A10015 /* DeviceSettingsView.swift in Sources */,
+				A10016 /* LilBeanWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		J10001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		J10002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		J10003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LilBean/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lilbean.keychain;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		J10004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LilBean/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lilbean.keychain;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		G10001 /* Build configuration list for PBXNativeTarget "LilBean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J10003 /* Debug */,
+				J10004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		G10002 /* Build configuration list for PBXProject "LilBean" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J10001 /* Debug */,
+				J10002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = I10001 /* Project object */;
+}

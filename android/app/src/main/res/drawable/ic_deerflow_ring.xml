@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <!-- Outer segmented dot-matrix ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4A4542"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M42,10 A32,32 0 1,1 41.9,10" />
+    <!-- Active Coral-Rose 87% arc -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF5A6E"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M42,10 A32,32 0 1,1 16,23" />
+    <!-- Inner dotted ring accent -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F5F0EB"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="2"
+        android:pathData="M42,18 A24,24 0 1,1 41.9,18" />
+    <!-- Center Glowing Warm Coral-Rose Heart -->
+    <path
+        android:fillColor="#FF5A6E"
+        android:pathData="M42,52 C42,52 30,44 30,36.5 C30,32.8 32.9,30 36.5,30 C38.8,30 40.9,31.2 42,33.1 C43.1,31.2 45.2,30 47.5,30 C51.1,30 54,32.8 54,36.5 C54,44 42,52 42,52 Z" />
+</vector>

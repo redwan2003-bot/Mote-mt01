@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LilBean" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lilbean_oled_dark</item>
+        <item name="android:statusBarColor">@color/lilbean_oled_dark</item>
+        <item name="android:navigationBarColor">@color/lilbean_oled_dark</item>
+    </style>
+
+    <style name="Theme.LilBean.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/lilbean_oled_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_bean_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.LilBean</item>
+    </style>
+
+    <color name="lilbean_oled_dark">#1D1816</color>
+    <color name="lilbean_cream">#FFF7ED</color>
+    <color name="lilbean_cocoa">#38271F</color>
+    <color name="lilbean_sage">#BCD6B0</color>
+    <color name="lilbean_peach">#F6B397</color>
+</resources>
