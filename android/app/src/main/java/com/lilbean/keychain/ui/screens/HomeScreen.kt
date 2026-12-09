@@ -1164,7 +1164,7 @@ fun HomeScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "12 // UNIVERSAL 128×64 VIDEO PLAYER",
+                                    text = "12 // UNIVERSAL IPS/OLED VIDEO PLAYER",
                                     fontFamily = FontFamily.Monospace,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
@@ -1193,7 +1193,7 @@ fun HomeScreen(
                                     val c = loadedVideoClip
                                     "${c?.title} • ${c?.framesXbm?.size ?: 0} FRAMES (ATKINSON 1-BIT)"
                                 }
-                                else -> "Pick any MP4, GIF, or Image — auto-dithers to 128×64 & streams over BLE"
+                                else -> "Pick any MP4, GIF, or Photo — Atkinson-dithers & streams 2× to 1.69\" ST7789V IPS over BLE"
                             }
                             Text(
                                 text = clipSummary,
@@ -1210,6 +1210,7 @@ fun HomeScreen(
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 listOf(
+                                    "LOVE_ME_NOT" to "🎵 LOVE ME NOT",
                                     "BATMAN" to "🦇 BATMAN",
                                     "HEARTWAVE" to "♥ HEARTWAVE",
                                     "STARFIELD" to "✦ STARFIELD",
@@ -1281,7 +1282,7 @@ fun HomeScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                     Text(
-                                        text = "07 // LIVE 128×64 OLED STUDIO",
+                                        text = "07 // LIVE 1.69\" ST7789V + MAX98357A STUDIO",
                                         fontFamily = FontFamily.Monospace,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,

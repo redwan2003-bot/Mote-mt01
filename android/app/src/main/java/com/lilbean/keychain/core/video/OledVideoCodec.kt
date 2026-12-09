@@ -114,6 +114,44 @@ object OledVideoCodec {
                     }
                 }
 
+                "LOVE_ME_NOT" -> {
+                    // Animated Petal-Plucking Romantic Frame + Floating Hearts ("Love Me Not" Mode)
+                    for (x in 3 until 125) { setPx(x, 3); setPx(x, 60) }
+                    for (y in 3 until 61) { setPx(3, y); setPx(124, y) }
+                    val petalsLeft = 6 - ((f * 6) / frameCount).coerceIn(0, 5)
+                    val cx = 34.0
+                    val cy = 32.0
+                    for (y in 12..52) {
+                        for (x in 14..54) {
+                            val dx = x - cx
+                            val dy = y - cy
+                            val r = hypot(dx, dy)
+                            if (r <= 5.5) {
+                                setPx(x, y)
+                            } else if (r in 6.5..17.5) {
+                                val ang = ((kotlin.math.atan2(dy, dx) + PI) / (2.0 * PI) * 6.0).toInt() % 6
+                                if (ang < petalsLeft) {
+                                    val petalCenter = (ang + 0.5) * (2.0 * PI / 6.0) - PI
+                                    val px = cx + cos(petalCenter) * 11.5
+                                    val py = cy + sin(petalCenter) * 11.5
+                                    if (hypot(x - px, y - py) <= 5.2) setPx(x, y)
+                                }
+                            }
+                        }
+                    }
+                    // Pulsing twin hearts on the right side
+                    for (hc in listOf(84.0 to (26.0 + sin(t) * 3.0), 106.0 to (37.0 - sin(t) * 3.0))) {
+                        for (y in 10..54) {
+                            for (x in 66..120) {
+                                val nx = (x - hc.first) / 9.5
+                                val ny = -(y - hc.second) / 9.0
+                                val eq = nx * nx + ny * ny - 1.0
+                                if (eq * eq * eq - nx * nx * ny * ny * ny <= 0.0) setPx(x, y)
+                            }
+                        }
+                    }
+                }
+
                 "STARFIELD" -> {
                     // 3D Warp-Speed Hyperspace Starfield
                     for (s in 0 until 42) {

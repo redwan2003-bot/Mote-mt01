@@ -136,7 +136,7 @@ def main() -> None:
     p.add_argument("--version", required=True, help="Human-readable version string, e.g. 1.0.1")
     p.add_argument("--version-code", required=True, type=int, help="Numeric monotonic version code, e.g. 10001")
     p.add_argument("--hw-id", default="0x4C42", help="16-bit hardware ID (default 0x4C42)")
-    p.add_argument("--hw-model", default="ESP32C3-SH1106", help="Hardware model string")
+    p.add_argument("--hw-model", default="ESP32C3-ST7789", help="Hardware model string")
     p.add_argument("--notes", default="Signed Lil Bean OTA release", help="Release notes")
     args = p.parse_args()
 

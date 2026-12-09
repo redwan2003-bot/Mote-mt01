@@ -57,18 +57,20 @@ object OtaPreflight {
             detail = if (mtuPassed) "Negotiated MTU $negotiatedMtu bytes" else "MTU $negotiatedMtu is below ${ProtocolConstants.MIN_ATT_MTU} bytes",
         )
 
-        // 3. Hardware ID match (0x4C42 / ESP32C3-SH1106)
+        // 3. Hardware ID match (0x4C42 / ESP32C3-ST7789 & legacy SH1106)
         val expectedHwId = deviceInfo?.hardwareId ?: ProtocolConstants.HARDWARE_ID
         val hwIdMatch = bundle.hardwareId == ProtocolConstants.HARDWARE_ID && bundle.hardwareId == expectedHwId
+        val devModel = deviceInfo?.hwModelStr ?: ProtocolConstants.HW_MODEL_EXPECTED
         val modelMatch = bundle.metadata.hwModel.isBlank() ||
-            bundle.metadata.hwModel == (deviceInfo?.hwModelStr ?: ProtocolConstants.HW_MODEL_EXPECTED)
+            bundle.metadata.hwModel == devModel ||
+            (bundle.metadata.hwModel in ProtocolConstants.HW_MODELS_COMPATIBLE && devModel in ProtocolConstants.HW_MODELS_COMPATIBLE)
         val hwPassed = hwIdMatch && modelMatch
         checks += PreflightCheckItem(
             id = "hardware_match",
             label = "Hardware compatibility (0x4C42)",
             passed = hwPassed,
             detail = if (hwPassed) {
-                "Matches ${deviceInfo?.hwModelStr ?: ProtocolConstants.HW_MODEL_EXPECTED} (0x4C42)"
+                "Matches $devModel (0x4C42 • 1.69\" ST7789V IPS + MAX98357A)"
             } else {
                 "Bundle hardware 0x${bundle.hardwareId.toString(16).uppercase()} (${bundle.metadata.hwModel}) does not match 0x4C42"
             },

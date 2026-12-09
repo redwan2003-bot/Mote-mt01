@@ -117,7 +117,7 @@ class LboBundleParserTest {
         assertEquals(0x4C42, bundle.hardwareId)
         assertEquals(10001L, bundle.fwVersionCode)
         assertEquals("1.0.1", bundle.metadata.version)
-        assertEquals("ESP32C3-SH1106", bundle.metadata.hwModel)
+        assertEquals("ESP32C3-ST7789", bundle.metadata.hwModel)
         assertArrayEquals(fw, bundle.firmwareBytes)
     }
 
