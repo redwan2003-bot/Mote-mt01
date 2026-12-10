@@ -15,5 +15,6 @@ int8_t  mpu6050_get_gaze_x(); // [-4, +4] px
 int8_t  mpu6050_get_gaze_y(); // [-3, +3] px
 bool    mpu6050_consume_shake();
 bool    mpu6050_consume_nudge();
+bool    mpu6050_consume_upside_down();
 
 } // namespace lilbean

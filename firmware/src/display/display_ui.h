@@ -65,6 +65,7 @@ struct UiRenderState {
     int8_t        gaze_y;
     bool          combo_playing;
     uint8_t       server_subpage; // 0=Overview, 1=Graph, 2=GPU/Docker, 3=Web
+    uint16_t      mic_rms;        // Real-time INMP441 RMS for voice-reactive bounce
 };
 
 bool display_init(bool high_brightness);

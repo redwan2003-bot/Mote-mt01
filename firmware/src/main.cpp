@@ -131,6 +131,9 @@ void loop() {
     if (lilbean::mpu6050_consume_shake()) {
         log_i("[MPU6050] Shake detected -> EXPR_HYPNOTIC_RINGS!");
         lilbean::app_state_on_motion_shake(now);
+    } else if (lilbean::mpu6050_consume_upside_down()) {
+        log_i("[MPU6050] Upside-down detected -> Startled reaction!");
+        lilbean::app_state_on_motion_upside_down(now);
     } else if (lilbean::mpu6050_consume_nudge()) {
         lilbean::app_state_on_motion_nudge(now);
     }

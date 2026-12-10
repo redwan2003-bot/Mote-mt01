@@ -98,12 +98,41 @@ static void render_face_page(uint32_t now_ms, const UiRenderState& st) {
         expr_id = EXPR_GOTCHA_ZERO;
     }
 
+    // Smooth 110ms squish-blink transition when expression changes
+    static uint8_t  s_prev_expr = EXPR_GOTCHA_ZERO;
+    static uint32_t s_morph_until_ms = 0;
+    if (expr_id != s_prev_expr) {
+        s_prev_expr = expr_id;
+        s_morph_until_ms = now_ms + 110;
+    }
+    if (static_cast<int32_t>(s_morph_until_ms - now_ms) > 0) {
+        expr_id = EXPR_BLINK;
+    }
+
+    // Living Idle Behavior Tree: autonomous curious glance & double-blink every ~7.5s
+    int8_t idle_gx = 0;
+    int8_t idle_gy = 0;
+    uint32_t idle_cycle = now_ms % 7500u;
+    if (idle_cycle >= 3200u && idle_cycle < 4100u) {
+        idle_gx = 2; // Curious glance right
+    } else if (idle_cycle >= 4100u && idle_cycle < 4900u) {
+        idle_gx = -2; // Curious glance left
+    } else if ((idle_cycle >= 6800u && idle_cycle < 6920u) ||
+               (idle_cycle >= 7050u && idle_cycle < 7170u)) {
+        expr_id = EXPR_BLINK; // Natural double-blink
+    }
+
+    // Voice-reactive bounce from INMP441 mic_rms
+    if (st.mic_rms > 650) {
+        idle_gy = static_cast<int8_t>(((now_ms / 75u) & 1u) ? -2 : 1);
+    }
+
     gotcha_render_expression(
         s_u8g2,
         static_cast<MochiExpression>(expr_id),
         now_ms,
-        st.gaze_x,
-        st.gaze_y,
+        static_cast<int8_t>(st.gaze_x + idle_gx),
+        static_cast<int8_t>(st.gaze_y + idle_gy),
         !st.combo_playing
     );
 
@@ -652,6 +681,32 @@ static void flush_to_st7789(const UiRenderState& st) {
         bot_hud = "SYSTEM TELEMETRY";
     } else if (st.is_ambient_sleep) {
         bot_hud = "SLEEP 80MHZ ECO";
+    } else if (st.page == PAGE_FACE) {
+        // Per-Expression ST7789V RGB565 Color Moods
+        switch (st.mood) {
+            case EXPR_HAPPY:
+            case EXPR_WINK:
+            case EXPR_AWAKE:
+                fg = RGB565_CORAL_ROSE;
+                break;
+            case EXPR_STAR_EYES:
+            case EXPR_SPARKLE_PUPIL:
+                fg = RGB565_AMBER_GOLD;
+                break;
+            case EXPR_GOTCHA_ZERO:
+            case EXPR_WINGED_MECHA:
+            case EXPR_CYBER_SHADES:
+            case EXPR_ROBO_SLITS:
+                fg = RGB565_MINT_CYAN;
+                break;
+            case EXPR_FLAME_CROWN:
+            case EXPR_MECHA_TRIANGLES:
+                fg = RGB565_SOS_RED;
+                break;
+            default:
+                fg = RGB565_PHOSPHOR_CREAM;
+                break;
+        }
     }
 
     const char* left_hud = st.owner_authenticated ? "BLE LINKED * TATAI" :

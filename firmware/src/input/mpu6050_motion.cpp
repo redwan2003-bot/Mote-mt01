@@ -30,6 +30,9 @@ static int8_t   s_gaze_x             = 0;
 static int8_t   s_gaze_y             = 0;
 static bool     s_shake_flag         = false;
 static bool     s_nudge_flag         = false;
+static bool     s_upside_down_flag   = false;
+static uint32_t s_upside_down_since  = 0;
+static uint32_t s_last_upside_ms     = 0;
 
 static bool write_reg(uint8_t addr, uint8_t reg, uint8_t val) {
     Wire.beginTransmission(addr);
@@ -143,6 +146,18 @@ void mpu6050_poll(uint32_t now_ms) {
         s_nudge_flag = true;
     }
 
+    // Upside-down detection (az_mg < -600 sustained >= 250ms)
+    if (az_mg < -600) {
+        if (s_upside_down_since == 0) {
+            s_upside_down_since = now_ms;
+        } else if ((now_ms - s_upside_down_since >= 250) && (now_ms - s_last_upside_ms > 3000)) {
+            s_last_upside_ms = now_ms;
+            s_upside_down_flag = true;
+        }
+    } else {
+        s_upside_down_since = 0;
+    }
+
     // Gaze mapping: relax to center (0, 0) after 1800 ms of stillness
     float target_gx = 0.0f;
     float target_gy = 0.0f;
@@ -183,6 +198,12 @@ bool mpu6050_consume_shake() {
 bool mpu6050_consume_nudge() {
     bool v = s_nudge_flag;
     s_nudge_flag = false;
+    return v;
+}
+
+bool mpu6050_consume_upside_down() {
+    bool v = s_upside_down_flag;
+    s_upside_down_flag = false;
     return v;
 }
 

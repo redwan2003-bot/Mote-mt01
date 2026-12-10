@@ -32,6 +32,7 @@ void app_state_on_unpair_owner();
 void app_state_on_mic_clap(uint32_t now_ms);
 void app_state_on_motion_shake(uint32_t now_ms);
 void app_state_on_motion_nudge(uint32_t now_ms);
+void app_state_on_motion_upside_down(uint32_t now_ms);
 
 // Gotcha telemetry getters for CHAR_STATUS v2
 uint8_t app_state_get_active_expression();

@@ -6,6 +6,7 @@
 #include "ble/ble_service.h"
 #include "input/mpu6050_motion.h"
 #include "input/haptic_motor.h"
+#include "audio/mic_inmp441.h"
 #include "audio/speaker_max98357.h"
 #include "net/server_monitor.h"
 #include "display/love_me_not_anim.h"
@@ -438,6 +439,23 @@ void app_state_on_motion_nudge(uint32_t now_ms) {
     ble_service_notify_status_now();
 }
 
+void app_state_on_motion_upside_down(uint32_t now_ms) {
+    lock_state();
+    s_last_interaction_ms = now_ms;
+    if (s_ambient_sleep) {
+        s_ambient_sleep = false;
+        display_set_brightness(s_high_brightness);
+    }
+    s_combo_active = false;
+    s_override_expr = EXPR_MECHA_TRIANGLES; // Wide startled/scared reaction!
+    s_override_until_ms = now_ms + 2200;
+    s_page = PAGE_FACE;
+    unlock_state();
+    haptic_trigger(HAPTIC_TAP);
+    speaker_play(SPEAKER_CUE_TAP);
+    ble_service_notify_status_now();
+}
+
 bool app_state_on_set_finder_phone(const char* phone) {
     if (!phone || strlen(phone) == 0 || strlen(phone) >= 20) {
         return false;
@@ -853,6 +871,8 @@ void app_state_fill_ui_state(uint32_t now_ms, UiRenderState* out) {
     out->gaze_y = mpu6050_get_gaze_y();
     out->combo_playing = s_combo_active;
     out->server_subpage = s_server_subpage;
+    uint32_t rms32 = mic_get_last_rms();
+    out->mic_rms = (rms32 > 65535u) ? 65535u : static_cast<uint16_t>(rms32);
     out->battery_state = battery_get_state();
     out->battery_mv = battery_get_mv();
     out->owner_bonded = nvs_get_owner().bonded;

@@ -69,12 +69,27 @@ object GotchaOledRenderer {
             expression
         }
 
+        val idleCycle = (nowMs % 7500L)
+        val idleGx = when {
+            idleCycle in 3200L..4099L -> 2.5f
+            idleCycle in 4100L..4899L -> -2.5f
+            else -> 0f
+        }
         val yOffset = sin(phaseRad) * 1.5f
-        val lx = 36f
-        val rx = 92f
+        val lx = 36f + idleGx
+        val rx = 92f + idleGx
         val cy = 34f + yOffset
 
-        fun fillRBox(x: Float, y: Float, w: Float, h: Float, r: Float, col: Color = fgColor) {
+        val effectiveFg = when (expression) {
+            GotchaExpression.HAPPY, GotchaExpression.WINK, GotchaExpression.AWAKE -> accentColor
+            GotchaExpression.STAR_EYES, GotchaExpression.SPARKLE_PUPIL -> Color(0xFFFBBF24)
+            GotchaExpression.GOTCHA_ZERO, GotchaExpression.WINGED_MECHA,
+            GotchaExpression.CYBER_SHADES, GotchaExpression.ROBO_SLITS -> Color(0xFF5EEAD4)
+            GotchaExpression.FLAME_CROWN, GotchaExpression.MECHA_TRIANGLES -> Color(0xFFFB7185)
+            else -> fgColor
+        }
+
+        fun fillRBox(x: Float, y: Float, w: Float, h: Float, r: Float, col: Color = effectiveFg) {
             drawRoundRect(
                 color = col,
                 topLeft = Offset(sx(x), sy(y)),
