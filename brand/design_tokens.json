@@ -1,0 +1,237 @@
+{
+  "project": {
+    "name": "MOTE",
+    "model": "MT-01",
+    "tagline": "Pocket AI Companion",
+    "hardware_revision": "v5",
+    "repos": {
+      "firmware": "redwan2003-bot/Lil_Bean",
+      "pwa": "lil-bean-pwa"
+    }
+  },
+  "colors": {
+    "signal_orange": "#FF5A1F",
+    "obsidian_black": "#0B0B0D",
+    "smoked_graphite": "#2B2D30",
+    "warm_oat": "#F4EFE6",
+    "studio_warm_gray": "#DCDAD5"
+  },
+  "typography": {
+    "display": {
+      "family": "Space Grotesk",
+      "weight": 700
+    },
+    "mono": {
+      "family": "Space Mono",
+      "weight": 400
+    }
+  },
+  "hardware_envelope_mm": {
+    "width": 55.0,
+    "height": 63.0,
+    "depth": 25.0,
+    "superellipse_n": 3.0,
+    "wall": 2.0,
+    "front_bevel_r": 2.0,
+    "rear_dome_r": 5.0,
+    "tolerance": 0.2,
+    "split_planes_z": {
+      "front_plate_end": 3.5,
+      "orange_seam_end": 4.9,
+      "spine_bulkhead": [
+        4.6,
+        5.6
+      ]
+    }
+  },
+  "bom_modules": [
+    {
+      "id": 1,
+      "name": "1.69\" ST7789V2 IPS LCD",
+      "sku": "RBD-3802",
+      "size_mm": [
+        31.0,
+        48.0,
+        2.76
+      ],
+      "center_mm": [
+        0.0,
+        -1.0,
+        2.98
+      ],
+      "part": "front_plate"
+    },
+    {
+      "id": 2,
+      "name": "MT702030 500mAh LiPo (w/ swell)",
+      "size_mm": [
+        33.0,
+        19.0,
+        8.5
+      ],
+      "center_mm": [
+        -5.5,
+        10.8,
+        9.85
+      ],
+      "part": "mid_frame"
+    },
+    {
+      "id": 3,
+      "name": "ESP32-S3 SuperMini",
+      "sku": "RBD-3828",
+      "size_mm": [
+        18.0,
+        22.52,
+        4.5
+      ],
+      "center_mm": [
+        -10.0,
+        -11.5,
+        7.85
+      ],
+      "part": "mid_frame"
+    },
+    {
+      "id": 4,
+      "name": "MAX98357A I2S Amp",
+      "sku": "RBD-2919",
+      "size_mm": [
+        17.8,
+        19.4,
+        3.0
+      ],
+      "center_mm": [
+        10.0,
+        -10.5,
+        7.1
+      ],
+      "part": "mid_frame"
+    },
+    {
+      "id": 5,
+      "name": "TP4056 Type-C Charger (4.7k R_prog)",
+      "size_mm": [
+        17.3,
+        28.0,
+        4.9
+      ],
+      "center_mm": [
+        0.0,
+        -15.0,
+        13.5
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 6,
+      "name": "MPU6050 GY-521 IMU",
+      "size_mm": [
+        21.0,
+        16.0,
+        3.4
+      ],
+      "center_mm": [
+        -5.5,
+        10.5,
+        16.6
+      ],
+      "part": "mid_frame_top"
+    },
+    {
+      "id": 7,
+      "name": "10mm Coin Vibro (1027)",
+      "size_mm": [
+        10.0,
+        10.0,
+        2.7
+      ],
+      "center_mm": [
+        15.0,
+        -12.5,
+        13.5
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 8,
+      "name": "24x15mm Oval Cavity Speaker",
+      "size_mm": [
+        24.0,
+        15.0,
+        5.5
+      ],
+      "center_mm": [
+        0.0,
+        -11.5,
+        20.2
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 9,
+      "name": "TTP223 Capacitive Touch (Spark Dish)",
+      "size_mm": [
+        15.0,
+        11.0,
+        2.5
+      ],
+      "center_mm": [
+        0.0,
+        13.0,
+        20.65
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 10,
+      "name": "INMP441 I2S MEMS Mic",
+      "sku": "RBD-1753",
+      "size_mm": [
+        14.2,
+        2.5,
+        14.2
+      ],
+      "center_mm": [
+        -5.5,
+        26.8,
+        13.5
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 11,
+      "name": "SS-12D00 Slide Switch",
+      "size_mm": [
+        4.3,
+        8.6,
+        3.8
+      ],
+      "center_mm": [
+        24.8,
+        -1.0,
+        12.5
+      ],
+      "part": "rear_cup"
+    },
+    {
+      "id": 12,
+      "name": "HLK-ZW111 Fingerprint (Bare PCB)",
+      "sku": "RBD-4554",
+      "bare_od_mm": 17.5,
+      "depth_mm": 5.2,
+      "center_mm": [
+        19.7,
+        23.7,
+        14.3
+      ],
+      "angle_deg": 45,
+      "part": "rear_cup"
+    }
+  ],
+  "telemetry_modes": [
+    "pc_companion",
+    "server_health",
+    "unified_lan"
+  ]
+}

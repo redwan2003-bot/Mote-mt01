@@ -628,7 +628,7 @@ void display_render_boot_frame(uint32_t elapsed_ms) {
         RGB565_PHOSPHOR_CREAM,
         RGB565_OLED_ESPRESSO,
         RGB565_CORAL_ROSE,
-        "LIL BEAN LB-01",
+        "MOTE MT-01",
         "BOOT",
         "PRETTY GIRL TATAI",
         false

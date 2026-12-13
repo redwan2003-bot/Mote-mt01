@@ -117,7 +117,7 @@ bool battery_init() {
 
     adc_oneshot_unit_init_cfg_t init_cfg = {
         .unit_id = ADC_UNIT_1,
-        .clk_src = ADC_DIGI_CLK_SRC_DEFAULT,
+        .clk_src = ADC_RTC_CLK_SRC_DEFAULT,
         .ulp_mode = ADC_ULP_MODE_DISABLE,
     };
     if (adc_oneshot_new_unit(&init_cfg, &s_adc_handle) != ESP_OK) {

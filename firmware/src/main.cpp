@@ -5,6 +5,7 @@
 #include "battery/battery_monitor.h"
 #include "input/touch_input.h"
 #include "input/mpu6050_motion.h"
+#include "input/hlk_zw111.h"
 #include "input/haptic_motor.h"
 #include "net/server_monitor.h"
 #include "display/display_ui.h"
@@ -41,6 +42,7 @@ void setup() {
     // 2. Early OLED, MPU6050 (runtime probe), haptic motor, & touch initialization
     bool oled_ok = lilbean::display_init(lilbean::nvs_get_settings().high_brightness);
     lilbean::mpu6050_init();
+    lilbean::fp_init();
     lilbean::haptic_init();
     lilbean::server_monitor_init();
     lilbean::touch_init();
@@ -159,6 +161,19 @@ void loop() {
     lilbean::ble_service_poll(now);
     lilbean::haptic_poll(now);
     lilbean::speaker_poll(now);
+    lilbean::fp_poll(now);
+    {
+        uint16_t fp_slot = 0;
+        lilbean::FingerprintEvent fpe = lilbean::fp_consume_event(&fp_slot);
+        if (fpe == lilbean::FP_EVT_MATCHED) {
+            lilbean::app_state_wake_up(now);
+            lilbean::app_state_set_page(lilbean::PAGE_NOTE);
+            lilbean::haptic_trigger(lilbean::HAPTIC_HEARTBEAT);
+            lilbean::speaker_play(lilbean::SPEAKER_CUE_SPARKLE);
+        } else if (fpe == lilbean::FP_EVT_NO_MATCH) {
+            lilbean::haptic_trigger(lilbean::HAPTIC_ALERT);
+        }
+    }
     lilbean::server_monitor_poll(now);
     lilbean::hardware_diag_poll();
     lilbean::app_state_poll(now);
