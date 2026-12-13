@@ -102,7 +102,7 @@ final class LilBeanBluetoothManager: NSObject, ObservableObject {
             hardwareId: 0x4C42,
             fwVersionCode: 10001,
             fwVersionStr: "1.0.1-SIM",
-            hwModelStr: "ESP32C3-ST7789 (DEMO)",
+            hwModelStr: "ESP32S3-MOTE (DEMO)",
             maxOtaSlotSize: 1966080,
             isOwnerBonded: true,
             isPairingWindowOpen: false,

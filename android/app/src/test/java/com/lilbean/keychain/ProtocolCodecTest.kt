@@ -57,7 +57,7 @@ class ProtocolCodecTest {
             hardwareId = 0x4C42,
             fwVersionCode = 10002L,
             fwVersionStr = "1.0.2",
-            hwModelStr = "ESP32C3-ST7789",
+            hwModelStr = "ESP32S3-MOTE",
             maxOtaSlotSize = 0x1F0000L,
             flags = ProtocolConstants.FLAG_OWNER_BONDED or ProtocolConstants.FLAG_ROLLBACK_ENABLED,
         )

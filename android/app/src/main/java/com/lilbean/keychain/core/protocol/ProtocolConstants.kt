@@ -14,8 +14,8 @@ object ProtocolConstants {
 
     const val PROTOCOL_VERSION: Int = 1
     const val HARDWARE_ID: Int = 0x4C42
-    const val HW_MODEL_EXPECTED: String = "ESP32C3-ST7789"
-    val HW_MODELS_COMPATIBLE: Set<String> = setOf("ESP32C3-ST7789", "ESP32C3-SH1106")
+    const val HW_MODEL_EXPECTED: String = "ESP32S3-MOTE"
+    val HW_MODELS_COMPATIBLE: Set<String> = setOf("ESP32S3-MOTE", "ESP32C3-ST7789", "ESP32C3-SH1106")
 
     const val DEVICE_INFO_SIZE: Int = 48
     const val STATUS_SIZE: Int = 20
