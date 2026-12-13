@@ -59,7 +59,6 @@ final class LilBeanBluetoothManager: NSObject, ObservableObject {
             delegate: self,
             queue: nil,
             options: [
-                CBCentralManagerOptionRestoreStateKey: restoreIdentifier,
                 CBCentralManagerOptionShowPowerAlertKey: true
             ]
         )
@@ -111,9 +110,9 @@ final class LilBeanBluetoothManager: NSObject, ObservableObject {
         )
         deviceStatus = DeviceStatus(
             protocolVersion: 2,
-            batteryState: .ok,
-            linkAuthState: .ownerAuthed,
-            deviceMode: .normal,
+            batteryState: .normal,
+            linkAuthState: .authenticatedOwner,
+            deviceMode: .normalPet,
             batteryMv: 4045,
             activeOtaSlot: 0,
             pendingVerify: false,

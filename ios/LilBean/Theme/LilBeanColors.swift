@@ -8,7 +8,8 @@ enum LilBeanColors {
     static let oledPhosphorMuted  = Color(hex: "A89D96")
 
     // Romantic & Technical Dot-Matrix Accents
-    static let warmCoralRose      = Color(hex: "FF5A6E")
+    static let warmCoralRose      = Color(hex: "FF5A1F")
+    static let emeraldLed         = Color(hex: "10B981")
     static let signalCoral        = Color(hex: "FF4D2D")
     static let champagneGold      = Color(hex: "E5C8A8")
 
