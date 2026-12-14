@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A1B2C3D4E5F6000000000001 /* MotePackCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000002 /* MotePackCodec.swift */; };
+		A1B2C3D4E5F6000000000003 /* MoteLabsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000004 /* MoteLabsView.swift */; };
 		A10001 /* LilBeanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10001 /* LilBeanApp.swift */; };
 		A10002 /* ProtocolConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002 /* ProtocolConstants.swift */; };
 		A10003 /* ProtocolCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10003 /* ProtocolCodec.swift */; };
@@ -26,6 +28,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A1B2C3D4E5F6000000000002 /* MotePackCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotePackCodec.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000004 /* MoteLabsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoteLabsView.swift; sourceTree = "<group>"; };
 		C10001 /* LilBean.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LilBean.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10001 /* LilBeanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LilBeanApp.swift; sourceTree = "<group>"; };
 		B10002 /* ProtocolConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolConstants.swift; sourceTree = "<group>"; };
