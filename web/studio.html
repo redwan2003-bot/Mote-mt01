@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTE LABS — MT-01 Expression &amp; Ritual Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF5A1F;
+      --obsidian: #0B0B0D;
+      --graphite: #2B2D30;
+      --oat: #F4EFE6;
+      --warm-gray: #DCDAD5;
+      --border: rgba(244, 239, 230, 0.14);
+      --panel: #141518;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian);
+      color: var(--oat);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'Space Mono', monospace; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 12px var(--orange);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: var(--graphite);
+      color: var(--oat);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--orange);
+      color: var(--obsidian);
+      border-color: var(--orange);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--graphite);
+      color: var(--oat);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--obsidian);
+      border-color: var(--orange);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shell-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1B1C20;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .shell-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .shell-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      pointer-events: none;
+    }
+    .shell-img.rear-view {
+      transform: translateX(-50%);
+    }
+    /* Pixel-accurate recessed 240x280 ST7789V2 aperture on Option B Front render */
+    #moteDisplayCanvas {
+      position: absolute;
+      left: 33.4%;
+      top: 29.8%;
+      width: 33.2%;
+      height: 38.7%;
+      border-radius: 14% / 12%;
+      background: var(--obsidian);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.2s ease;
+    }
+    #moteDisplayCanvas.hidden { opacity: 0; pointer-events: none; }
+    #threeContainer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background: #141518;
+    }
+    #threeContainer.active { display: block; }
+    .view-toggles {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--warm-gray);
+      padding: 8px 10px;
+      background: var(--obsidian);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+    .mood-chip {
+      background: var(--graphite);
+      border: 1px solid var(--border);
+      color: var(--oat);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mood-chip.active {
+      border-color: var(--orange);
+      background: rgba(255, 90, 31, 0.16);
+      color: #fff;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .control-item label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--warm-gray);
+    }
+    input[type="range"] { accent-color: var(--orange); width: 100%; }
+    input[type="text"], select {
+      background: var(--obsidian);
+      color: var(--oat);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .dope-sheet {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .frame-card {
+      min-width: 126px;
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .frame-card.active { border-color: var(--orange); }
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .log-box {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .log-entry { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .log-entry:last-child { border-bottom: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 560px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--graphite);
+      color: var(--oat);
+      border: 1px solid var(--orange);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      z-index: 60;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>MOTE LABS</span>
+      <span class="mono" style="font-size:12px;color:var(--warm-gray);">MT-01 · 240×280</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="design">1. Design</button>
+      <button class="tab-btn" data-tab="draw">2. Draw</button>
+      <button class="tab-btn" data-tab="animation">3. Animation</button>
+      <button class="tab-btn" data-tab="simulator">4. Simulator &amp; Rituals</button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="openExportBtn">Export / Sync</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Column: Real Fixed Option B Shell + 3D STL Preview -->
+    <section class="card">
+      <div class="view-toggles">
+        <button class="tab-btn active" id="viewFrontBtn">Front (Option B)</button>
+        <button class="tab-btn" id="viewRearBtn">Rear Dome</button>
+        <button class="tab-btn" id="view3dBtn">3D STL (v5)</button>
+      </div>
+      <div class="shell-stage" id="shellStage">
+        <div class="shell-img-wrap" id="shell2dWrap">
+          <img src="assets/mote_option_b_front_rear.jpg" alt="MOTE MT-01 Option B Front and Rear Hardware Shell" class="shell-img" id="shellImg" />
+          <canvas id="moteDisplayCanvas" width="240" height="280"></canvas>
+        </div>
+        <div id="threeContainer"></div>
+      </div>
+      <div class="status-strip mono">
+        <span id="statusMood">MOOD: idle_vortex</span>
+        <span id="statusGrid">GRID: 30×35 (8px)</span>
+      </div>
+    </section>
+
+    <!-- Right Column: 4 GOTCHA LABS Tabs -->
+    <section class="card">
+      <!-- TAB 1: DESIGN -->
+      <div class="tab-panel active" id="tab-design">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3>Expression Library (21 Moods)</h3>
+          <label class="btn" style="cursor:pointer;">
+            Use my own image (PNG/SVG)
+            <input type="file" id="imageImportInput" accept="image/png,image/svg+xml,image/jpeg" style="display:none;" />
+          </label>
+        </div>
+        <div class="mood-grid" id="moodGrid"></div>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <label><span>Dot Pitch</span><span class="mono" id="valPitch">8 px</span></label>
+            <input type="range" id="ctrlPitch" min="4" max="12" value="8" />
+          </div>
+          <div class="control-item">
+            <label><span>Dot Fill</span><span class="mono" id="valFill">74%</span></label>
+            <input type="range" id="ctrlFill" min="35" max="95" value="74" />
+          </div>
+          <div class="control-item">
+            <label><span>Threshold</span><span class="mono" id="valThresh">128</span></label>
+            <input type="range" id="ctrlThresh" min="0" max="255" value="128" />
+          </div>
+          <div class="control-item">
+            <label><span>Glow</span><span class="mono" id="valGlow">6 px</span></label>
+            <input type="range" id="ctrlGlow" min="0" max="18" value="6" />
+          </div>
+          <div class="control-item">
+            <label><span>Dot Shape</span></label>
+            <select id="ctrlShape">
+              <option value="circle">Circle</option>
+              <option value="capsule">Capsule</option>
+              <option value="square">Square</option>
+              <option value="cross">Cross</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label><span>Image Scale / Invert</span></label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="range" id="ctrlImgScale" min="30" max="160" value="100" />
+              <button class="btn" id="ctrlImgInvertBtn" type="button">Invert</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="aiTweakInput" placeholder='AI prompt tweak (e.g. "make bounce bigger and slower")' style="flex:1;" />
+          <button class="btn btn-primary" id="aiTweakBtn">Apply Tweak</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: DRAW -->
+      <div class="tab-panel" id="tab-draw">
+        <h3>Direct Dot-Grid Editor</h3>
+        <div class="draw-toolbar">
+          <button class="tab-btn active" id="toolBrushBtn">Brush</button>
+          <button class="tab-btn" id="toolEraserBtn">Eraser</button>
+          <button class="tab-btn active" id="toolMirrorBtn">Mirror X: ON</button>
+          <button class="tab-btn" id="toolOnionBtn">Onion Skin: OFF</button>
+          <button class="btn" id="toolUndoBtn">Undo</button>
+          <button class="btn" id="toolRedoBtn">Redo</button>
+          <button class="btn" id="toolClearBtn">Clear</button>
+        </div>
+        <p class="mono" style="font-size:12px;color:var(--warm-gray);">
+          Paint directly on the 240×280 MOTE display on the left. Mirror X automatically mirrors left-eye strokes to the right eye.
+        </p>
+      </div>
+
+      <!-- TAB 3: ANIMATION (DOPE SHEET) -->
+      <div class="tab-panel" id="tab-animation">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3>Dope Sheet Timeline</h3>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" id="animPlayBtn">Play</button>
+            <button class="btn" id="animAddFrameBtn">+ Add Current Mood</button>
+          </div>
+        </div>
+        <div class="dope-sheet" id="dopeSheet"></div>
+      </div>
+
+      <!-- TAB 4: SIMULATOR & RITUALS -->
+      <div class="tab-panel" id="tab-simulator">
+        <h3>Hardware Rituals &amp; Personality Simulator</h3>
+        <div class="ritual-grid" id="ritualGrid"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn" id="pttHoldBtn">Hold to Talk</button>
+          <input type="text" id="chatInput" placeholder="Type to talk to MOTE..." style="flex:1;" />
+          <button class="btn btn-primary" id="chatSendBtn">Send</button>
+        </div>
+        <div>
+          <div class="mono" style="font-size:12px;color:var(--warm-gray);margin-bottom:6px;">BEHAVIOR &amp; "WHAT IT MEANS" LOG</div>
+          <div class="log-box mono" id="ritualLog"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Export & Live Device Sync Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Export &amp; Live Device Sync</h3>
+        <button class="btn" id="closeExportBtn">Close</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="downloadJsonBtn">Download mote_expression_pack.v1.json</button>
+        <button class="btn" id="downloadHeaderBtn">Download mote_sprites.h (PROGMEM)</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="moteIpInput" value="mote-mt01.local" placeholder="mote-mt01.local or 192.168.x.x" style="flex:1;" />
+        <button class="btn btn-primary" id="pushLanBtn">Push to /api/pack</button>
+      </div>
+      <div class="mono" id="exportStatus" style="font-size:12px;color:var(--warm-gray);">Ready. Max payload: 64 KB with CRC32.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

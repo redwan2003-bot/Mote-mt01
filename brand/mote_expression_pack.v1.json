@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "device": "MOTE-MT01",
+  "display": {
+    "width": 240,
+    "height": 280,
+    "corner_radius_px": 39
+  },
+  "dot_matrix": {
+    "pitch_px": 6,
+    "fill_pct": 78,
+    "dot_shape": "circle",
+    "threshold": 128,
+    "glow_px": 6
+  },
+  "palette": {
+    "signal_orange": "#FF5A1F",
+    "signal_orange_rgb565": "0xFAC3",
+    "obsidian_black": "#0B0B0D",
+    "obsidian_black_rgb565": "0x0841",
+    "smoked_graphite": "#2B2D30",
+    "smoked_graphite_rgb565": "0x2966",
+    "warm_oat": "#F4EFE6",
+    "warm_oat_rgb565": "0xF77C"
+  },
+  "expressions": [
+    { "id": "idle_vortex", "label": "Idle Vortex", "eye_style": "awake", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "happy", "label": "Happy", "eye_style": "chevron_up", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "flutter", "label": "Flutter", "eye_style": "sparkle", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "curious", "label": "Curious", "eye_style": "asymmetric_tilt", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "listening", "label": "Listening", "eye_style": "wide_ring", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "thinking", "label": "Thinking", "eye_style": "orbit_dots", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "deep_focus", "label": "Deep Focus", "eye_style": "visor_focused", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "bored", "label": "Bored", "eye_style": "half_lid", "vortex": false, "accent_45deg": false, "custom_dots": [] },
+    { "id": "yawn", "label": "Yawn", "eye_style": "open_mouth_squint", "vortex": false, "accent_45deg": false, "custom_dots": [] },
+    { "id": "sleepy", "label": "Sleepy", "eye_style": "sleepy_slit", "vortex": false, "accent_45deg": false, "custom_dots": [] },
+    { "id": "goodnight", "label": "Goodnight", "eye_style": "zzz_closed", "vortex": false, "accent_45deg": false, "custom_dots": [] },
+    { "id": "shy", "label": "Shy", "eye_style": "shy_chevrons", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "confused", "label": "Confused", "eye_style": "brow_tilt", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "play_dead", "label": "Play Dead", "eye_style": "x_eyes", "vortex": false, "accent_45deg": false, "custom_dots": [] },
+    { "id": "dizzy", "label": "Dizzy", "eye_style": "hypno_rings", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "angry", "label": "Angry", "eye_style": "mecha_angry", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "heart", "label": "Heart", "eye_style": "hearts", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "wink", "label": "Wink", "eye_style": "wink_right", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "fp_unlock", "label": "45° Unlock", "eye_style": "fingerprint_ok", "vortex": true, "accent_45deg": true, "custom_dots": [] },
+    { "id": "server_down", "label": "Server Alert", "eye_style": "alert_exclaim", "vortex": false, "accent_45deg": true, "custom_dots": [] },
+    { "id": "pc_monitor", "label": "PC Monitor", "eye_style": "telemetry_bars", "vortex": false, "accent_45deg": true, "custom_dots": [] }
+  ],
+  "timelines": [
+    {
+      "name": "Wake & Greet",
+      "loop": false,
+      "fps": 12,
+      "frames": [
+        { "expression_id": "sleepy", "duration_ms": 220, "easing": "easeInOut", "haptic_ms": [20] },
+        { "expression_id": "curious", "duration_ms": 340, "easing": "spring", "haptic_ms": [35] },
+        { "expression_id": "happy", "duration_ms": 600, "easing": "spring", "haptic_ms": [25, 40, 35] }
+      ]
+    },
+    {
+      "name": "Idle Drift",
+      "loop": true,
+      "fps": 10,
+      "frames": [
+        { "expression_id": "idle_vortex", "duration_ms": 1800, "easing": "linear", "haptic_ms": [] },
+        { "expression_id": "wink", "duration_ms": 320, "easing": "easeInOut", "haptic_ms": [] },
+        { "expression_id": "idle_vortex", "duration_ms": 1600, "easing": "linear", "haptic_ms": [] },
+        { "expression_id": "curious", "duration_ms": 700, "easing": "spring", "haptic_ms": [] }
+      ]
+    }
+  ],
+  "personality_rules": [
+    { "trigger": "tap_screen", "target": "happy", "what_it_means": "Quick tap acknowledges you with a cheerful bounce.", "haptic_ms": [28] },
+    { "trigger": "tap_rhythm", "target": "heart", "what_it_means": "Double/rhythm tap sends a warm Heartbeat pulse.", "haptic_ms": [60, 70, 90] },
+    { "trigger": "fingerprint_45deg", "target": "fp_unlock", "what_it_means": "45° HLK-ZW111 biometric match unlocks private notes & actions.", "haptic_ms": [40, 40, 60] },
+    { "trigger": "rear_spark_dish_hold", "target": "deep_focus", "what_it_means": "Index finger on rear TTP223 Spark Dish toggles Deep Focus timer.", "haptic_ms": [50] },
+    { "trigger": "imu_shake", "target": "dizzy", "what_it_means": "MPU6050 shake triggers hypnotic dizzy rings.", "haptic_ms": [80, 40, 80] },
+    { "trigger": "imu_tilt", "target": "curious", "what_it_means": "Tilting shifts eye gaze and triggers curious look.", "haptic_ms": [18] },
+    { "trigger": "pick_up", "target": "flutter", "what_it_means": "Picking MOTE up wakes it from desk rest.", "haptic_ms": [25] },
+    { "trigger": "pet", "target": "shy", "what_it_means": "Gentle breath or stroke makes MOTE blush shyly.", "haptic_ms": [30, 30] },
+    { "trigger": "voice_ptt", "target": "listening", "what_it_means": "INMP441 mic opens live Voice AI listening vortex.", "haptic_ms": [30] },
+    { "trigger": "slide_switch", "target": "goodnight", "what_it_means": "SS-12D00 switch isolates power cleanly.", "haptic_ms": [40] },
+    { "trigger": "lan_server_alert", "target": "server_down", "what_it_means": "HTTP/ping poller detected a down service!", "haptic_ms": [160, 80, 160] },
+    { "trigger": "lan_pc_telemetry", "target": "pc_monitor", "what_it_means": "Displays live CPU/GPU/RAM/temp desktop stats.", "haptic_ms": [20] },
+    { "trigger": "idle_45s", "target": "bored", "what_it_means": "45s idle -> bored -> yawn -> sleepy -> goodnight.", "haptic_ms": [] }
+  ]
+}
