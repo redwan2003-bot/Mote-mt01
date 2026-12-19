@@ -96,6 +96,7 @@ document.getElementById('connectSerialBtn').addEventListener('click', async () =
   try {
     port = await navigator.serial.requestPort();
     await port.open({ baudRate: 115200 });
+    await port.setSignals({ dataTerminalReady: true, requestToSend: false });
     writer = port.writable.getWriter();
     document.getElementById('connStatus').textContent = 'CONNECTED (USB-C 115200)';
     await sendCommand({ cmd: 'ping' });
@@ -141,10 +142,26 @@ function render(now) {
     [lx, rx].forEach((x) => { offCtx.beginPath(); offCtx.arc(x, cy + 8, 26, Math.PI * 1.1, Math.PI * 1.9); offCtx.stroke(); });
   } else if (currentMood === 9) {
     [lx, rx].forEach((x) => { offCtx.beginPath(); offCtx.moveTo(x - 24, cy); offCtx.lineTo(x + 24, cy); offCtx.stroke(); });
+  } else if (currentMood === 11) {
+    [lx, rx].forEach((x) => {
+      offCtx.beginPath();
+      offCtx.moveTo(x - 16, cy - 16); offCtx.lineTo(x + 16, cy + 16);
+      offCtx.moveTo(x + 16, cy - 16); offCtx.lineTo(x - 16, cy + 16);
+      offCtx.stroke();
+    });
+  } else if (currentMood === 7) {
+    [lx, rx].forEach((x) => {
+      offCtx.beginPath();
+      offCtx.arc(x - 8, cy - 5, 10, 0, Math.PI * 2);
+      offCtx.arc(x + 8, cy - 5, 10, 0, Math.PI * 2);
+      offCtx.moveTo(x - 18, cy - 1); offCtx.lineTo(x, cy + 20); offCtx.lineTo(x + 18, cy - 1);
+      offCtx.fill();
+    });
   } else {
+    const h = currentMood === 6 ? 32 : currentMood === 4 ? 18 : 26;
     offCtx.beginPath();
-    offCtx.ellipse(lx, cy, 20, 26, 0, 0, Math.PI * 2);
-    offCtx.ellipse(rx, cy, 20, 26, 0, 0, Math.PI * 2);
+    offCtx.ellipse(lx, cy, 20, h, 0, 0, Math.PI * 2);
+    offCtx.ellipse(rx, cy, 20, currentMood === 6 ? h * 0.8 : h, 0, 0, Math.PI * 2);
     offCtx.fill();
   }
   for (let i = 0; i < 6; i++) {
