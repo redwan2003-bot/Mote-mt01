@@ -8,6 +8,8 @@
 #include "input/hlk_zw111.h"
 #include "input/haptic_motor.h"
 #include "net/server_monitor.h"
+#include "diag/hil_sim.h"
+static MoteRitualState s_rituals;
 #include "display/display_ui.h"
 #include "ota/ota_manager.h"
 #include "ble/ble_service.h"
@@ -32,6 +34,8 @@ void refresh_ui_now() {
 
 void setup() {
     Serial.begin(115200);
+    mote_rituals_init(&s_rituals);
+    hil_sim_init();
     log_i("[MAIN] Setup start, free heap: %u", ESP.getFreeHeap());
 
     // 1. Initialize NVS & load persisted settings/owner first
@@ -99,6 +103,8 @@ void setup() {
 void loop() {
     static uint32_t s_last_alive_ms = 0;
     uint32_t now = millis();
+    hil_sim_poll(&s_rituals, now);
+    mote_rituals_poll(&s_rituals, now);
     int raw_pin = digitalRead(PIN_TOUCH);
 
     static int s_prev_raw = -1;
