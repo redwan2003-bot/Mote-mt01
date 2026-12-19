@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTE (MT-01) — ESP32-S3 USB-C Hardware-in-the-Loop Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #FF5A1F;
+      --obsidian: #0B0B0D;
+      --graphite: #2B2D30;
+      --oat: #F4EFE6;
+      --warm-gray: #DCDAD5;
+      --border: rgba(244, 239, 230, 0.14);
+      --panel: #141518;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian);
+      color: var(--oat);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mono { font-family: 'Space Mono', monospace; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      background: var(--graphite);
+      color: var(--oat);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--orange); color: var(--obsidian); border-color: var(--orange); }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shell-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1B1C20;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.06s ease;
+    }
+    .shell-stage.vibro-shake {
+      transform: translate(2px, -2px);
+      box-shadow: 0 0 18px rgba(255, 90, 31, 0.45);
+    }
+    .shell-img {
+      position: absolute;
+      inset: 0;
+      width: 200%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    #hilCanvas {
+      position: absolute;
+      left: 33.4%;
+      top: 29.8%;
+      width: 33.2%;
+      height: 38.7%;
+      border-radius: 14% / 12%;
+      background: var(--obsidian);
+    }
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .hw-module {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hw-module.active { border-color: var(--orange); }
+    .log-box {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      height: 180px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="width:12px;height:12px;border-radius:50%;background:var(--orange);display:inline-block;"></span>
+      <strong>MOTE (MT-01) · ESP32-S3 USB-C HIL SIMULATOR</strong>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="mono" id="connStatus" style="font-size:12px;color:var(--warm-gray);">DISCONNECTED (Demo Mode)</span>
+      <button class="btn btn-primary" id="connectSerialBtn">Connect ESP32-S3 (USB-C)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="shell-stage" id="shellStage">
+        <img src="assets/mote_option_b_front_rear.jpg" alt="MOTE MT-01 Option B Shell" class="shell-img" />
+        <canvas id="hilCanvas" width="240" height="280"></canvas>
+      </div>
+      <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:var(--warm-gray);">
+        <span id="hilMood">MOOD: 0 (idle_vortex)</span>
+        <span id="hilHeap">HEAP: --</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Virtual Hardware Modules (Driven by Live ESP32-S3 Firmware)</h3>
+      <div class="hw-grid">
+        <div class="hw-module" id="modScreen">
+          <div class="mono" style="font-size:11px;color:var(--orange);">1.69" ST7789V2 IPS</div>
+          <button class="btn" data-trig="1">Tap Screen</button>
+        </div>
+        <div class="hw-module" id="modFp">
+          <div class="mono" style="font-size:11px;color:var(--orange);">HLK-ZW111 (45° FP)</div>
+          <button class="btn" data-trig="3">Scan Fingerprint</button>
+        </div>
+        <div class="hw-module" id="modTouch">
+          <div class="mono" style="font-size:11px;color:var(--orange);">TTP223 Spark Dish</div>
+          <button class="btn" data-trig="4">Hold Rear Dish</button>
+        </div>
+        <div class="hw-module" id="modImu">
+          <div class="mono" style="font-size:11px;color:var(--orange);">MPU6050 6-Axis IMU</div>
+          <button class="btn" data-trig="5">Shake Body</button>
+        </div>
+        <div class="hw-module" id="modMic">
+          <div class="mono" style="font-size:11px;color:var(--orange);">INMP441 I²S Mic</div>
+          <button class="btn" data-trig="10">Push-to-Talk</button>
+        </div>
+        <div class="hw-module" id="modVibro">
+          <div class="mono" style="font-size:11px;color:var(--orange);">10mm Coin Vibro + S8050</div>
+          <div class="mono" id="vibroState" style="font-size:12px;">IDLE (0ms)</div>
+        </div>
+        <div class="hw-module" id="modSpeaker">
+          <div class="mono" style="font-size:11px;color:var(--orange);">MAX98357A + 1.5W Spk</div>
+          <div class="mono" id="speakerState" style="font-size:12px;">SILENT</div>
+        </div>
+        <div class="hw-module" id="modSwitch">
+          <div class="mono" style="font-size:11px;color:var(--orange);">SS-12D00 + TP4056</div>
+          <button class="btn" data-trig="9">Toggle Slide Switch</button>
+        </div>
+      </div>
+
+      <div class="mono" style="font-size:12px;color:var(--warm-gray);">USB-C SERIAL TELEMETRY LOG (115200 BAUD)</div>
+      <div class="log-box mono" id="serialLog"></div>
+    </section>
+  </main>
+
+  <script type="module" src="hil_simulator.js"></script>
+</body>
+</html>
