@@ -1,0 +1,33 @@
+name: Web Visual & Parity Regression
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'web/**'
+      - 'tools/regression/**'
+      - '.github/workflows/web_regression.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'web/**'
+      - 'tools/regression/**'
+
+jobs:
+  playwright-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm i -D @playwright/test
+          npx playwright install chromium
+      - name: Run gotcha_parity.spec.ts
+        run: |
+          python3 -m http.server 8767 --directory web &
+          sleep 2
+          npx playwright test tools/regression/gotcha_parity.spec.ts
